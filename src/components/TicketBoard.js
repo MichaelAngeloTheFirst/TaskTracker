@@ -101,14 +101,14 @@ export default function TicketBoard({ tickets, selectedId, onSelect, onStatusCha
         flexShrink: 0,
       }}>
         <div style={{ fontSize:11, fontFamily:'var(--font-mono)', color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.08em' }}>
-          Tickets — {tickets.length}
+          Tasks — {tickets.length}
         </div>
       </div>
 
       <div style={{ flex:1, overflowY:'auto', padding:'12px 12px 12px' }}>
         {tickets.length === 0 ? (
           <div style={{ textAlign:'center', padding:'40px 0', color:'var(--text-3)', fontFamily:'var(--font-mono)', fontSize:12 }}>
-            no tickets found
+            no tasks found
           </div>
         ) : tickets.map(ticket => (
           <TicketCard

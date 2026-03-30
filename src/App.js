@@ -29,7 +29,6 @@ const mockAPI = {
 
 const api = isElectron ? window.electronAPI : mockAPI;
 
-const STATUS_ORDER = ['backlog', 'in_progress', 'internal_qa', 'client_qa', 'deployed'];
 
 export default function App() {
   const [tickets, setTickets] = useState([]);
@@ -174,7 +173,7 @@ export default function App() {
           }}>
             <div style={{ textAlign:'center', color:'var(--text-3)' }}>
               <div style={{ fontSize:40, marginBottom:12 }}>📦</div>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:13 }}>select a ticket to view details</div>
+              <div style={{ fontFamily:'var(--font-mono)', fontSize:13 }}>select a task to view details</div>
             </div>
           </div>
         )}

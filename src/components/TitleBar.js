@@ -37,30 +37,6 @@ export default function TitleBar({ api }) {
 
       {/* Right side: open in browser + window controls */}
       <div style={{ display:'flex', alignItems:'center', WebkitAppRegion:'no-drag' }}>
-        {isElectron ? (
-          <button
-            onClick={() => api.openExternal('http://localhost:3000')}
-            title="Open in browser"
-            style={{
-              fontSize:11, fontFamily:'var(--font-mono)',
-              color:'var(--accent)', background:'var(--accent-dim)',
-              border:'1px solid var(--accent)44',
-              borderRadius:'var(--radius-sm)', padding:'4px 12px',
-              marginRight:12,
-              transition:'opacity 0.15s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.opacity='0.75'}
-            onMouseLeave={e => e.currentTarget.style.opacity='1'}
-          >⎋ Open in Browser</button>
-        ) : (
-          <div style={{
-            fontSize:11, fontFamily:'var(--font-mono)',
-            color:'var(--text-3)', background:'var(--bg-2)',
-            border:'1px solid var(--border)',
-            borderRadius:'var(--radius-sm)', padding:'4px 10px',
-            marginRight:12,
-          }}>Desktop app recommended</div>
-        )}
 
         {/* Window controls — Windows/Linux only */}
         {!isMac && [

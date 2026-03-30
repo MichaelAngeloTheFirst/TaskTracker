@@ -22,8 +22,8 @@
   --red-dim: rgba(245,101,101,0.12);
   --purple: #a78bfa;
   --purple-dim: rgba(167,139,250,0.15);
-  --font-display: 'Syne', sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', 'Consolas', 'SF Mono', 'Monaco', 'Menlo', monospace;
   --radius: 10px;
   --radius-sm: 6px;
 }
@@ -36,6 +36,8 @@ html, body, #root {
   color: var(--text-1);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }

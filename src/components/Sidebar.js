@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const STATUS_FILTERS = [
-  { key: 'all', label: 'All Tickets' },
+  { key: 'all', label: 'All Tasks' },
   { key: 'backlog', label: 'Backlog' },
   { key: 'in_progress', label: 'In Progress' },
   { key: 'internal_qa', label: 'Tested on Internal QA' },
@@ -58,7 +58,7 @@ export default function Sidebar({ tickets, filterStatus, setFilterStatus, filter
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="search tickets..."
+            placeholder="search tasks..."
             style={{ flex: 1, fontSize: 12, color: 'var(--text-1)' }}
           />
         </div>
@@ -83,7 +83,7 @@ export default function Sidebar({ tickets, filterStatus, setFilterStatus, filter
           onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
           onMouseLeave={e => e.currentTarget.style.opacity = '1'}
         >
-          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span> New Ticket
+          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span> New Task
         </button>
       </div>
 
@@ -212,7 +212,7 @@ export default function Sidebar({ tickets, filterStatus, setFilterStatus, filter
       {/* Footer */}
       <div style={{ padding: 14, borderTop: '1px solid var(--border)' }}>
         <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--text-3)', textAlign: 'center' }}>
-          {tickets.length} total ticket{tickets.length !== 1 ? 's' : ''}
+          {tickets.length} total task{tickets.length !== 1 ? 's' : ''}
         </div>
       </div>
     </div>

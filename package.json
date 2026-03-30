@@ -6,10 +6,11 @@
   "scripts": {
     "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
     "react-start": "BROWSER=none react-scripts start",
-    "build": "react-scripts build && electron-builder",
-    "build:win": "react-scripts build && electron-builder --win",
-    "build:mac": "react-scripts build && electron-builder --mac",
-    "build:all": "react-scripts build && electron-builder --win --mac",
+    "clean": "rm -rf dist build",
+    "build": "npm run clean && react-scripts build && electron-builder",
+    "build:win": "npm run clean && react-scripts build && electron-builder --win",
+    "build:mac": "npm run clean && react-scripts build && electron-builder --mac",
+    "build:all": "npm run clean && react-scripts build && electron-builder --win --mac",
     "electron": "electron ."
   },
   "dependencies": {
@@ -26,11 +27,16 @@
     "wait-on": "^7.2.0"
   },
   "build": {
-    "appId": "com.yourteam.apriso-tracker",
+    "extends": null,
+    "appId": "com.mikeangelodev.task-tracker",
     "productName": "Task Tracker",
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
     "files": [
       "build/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "node_modules/**/*"
     ],
     "directories": {
       "output": "dist"
@@ -64,7 +70,8 @@
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "include": "build-resources/installer.nsh"
     },
     "dmg": {
       "window": {

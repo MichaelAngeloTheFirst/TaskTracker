@@ -40,7 +40,7 @@ export default function CreateTicketModal({ onClose, onCreate, folders, defaultF
           boxShadow:'0 20px 60px rgba(0,0,0,0.5)',
         }}
       >
-        <h3 style={{ fontSize:18, fontWeight:800, color:'var(--text-1)', marginBottom:20 }}>New Ticket</h3>
+        <h3 style={{ fontSize:18, fontWeight:800, color:'var(--text-1)', marginBottom:20 }}>New Task</h3>
 
         <div style={{ marginBottom:14 }}>
           <label style={{ fontSize:11, fontFamily:'var(--font-mono)', color:'var(--text-3)', display:'block', marginBottom:6, textTransform:'uppercase', letterSpacing:'0.08em' }}>
@@ -134,7 +134,7 @@ export default function CreateTicketModal({ onClose, onCreate, folders, defaultF
             }}
             onMouseEnter={e => { if (title.trim()) e.currentTarget.style.opacity='0.85'; }}
             onMouseLeave={e => e.currentTarget.style.opacity='1'}
-          >Create Ticket</button>
+          >Create Task</button>
         </div>
       </div>
     </div>

@@ -32,6 +32,8 @@ export default function TicketDetail({ ticket, folders, onUpdate, onDelete, onAd
   const [newUrl, setNewUrl] = useState('');
   const [newUrlLabel, setNewUrlLabel] = useState('');
   const [showUrlInput, setShowUrlInput] = useState(false);
+  const [newItem, setNewItem] = useState('');
+  const [showItemInput, setShowItemInput] = useState(false);
 
   useEffect(() => {
     setTitle(ticket.title);
@@ -59,6 +61,18 @@ export default function TicketDetail({ ticket, folders, onUpdate, onDelete, onAd
     onUpdate({ urls: (ticket.urls || []).filter(u => u.id !== id) });
   };
 
+  const addItem = () => {
+    if (!newItem.trim()) return;
+    const updated = [...(ticket.items || []), { id: Date.now().toString(), text: newItem.trim() }];
+    onUpdate({ items: updated });
+    setNewItem('');
+    setShowItemInput(false);
+  };
+
+  const removeItem = (id) => {
+    onUpdate({ items: (ticket.items || []).filter(i => i.id !== id) });
+  };
+
   const saveNotes = () => {
     onUpdate({ notes });
     setNoteSaved(true);
@@ -73,7 +87,7 @@ export default function TicketDetail({ ticket, folders, onUpdate, onDelete, onAd
       className="slide-in"
       style={{
         flex: 1, display:'flex', flexDirection:'column',
-        background:'var(--bg-1)', overflow:'hidden',
+        background:'var(--bg-1)', overflowY:'auto',
         borderLeft:'1px solid var(--border)',
       }}
     >
@@ -182,7 +196,7 @@ export default function TicketDetail({ ticket, folders, onUpdate, onDelete, onAd
       </div>
 
       {/* Body */}
-      <div style={{ flex:1, overflowY:'auto', padding:'20px 24px' }}>
+      <div style={{ flex:1, padding:'20px 24px' }}>
 
         {/* URLs section */}
         <div style={{ marginBottom:28 }}>
@@ -371,6 +385,91 @@ export default function TicketDetail({ ticket, folders, onUpdate, onDelete, onAd
                   <button
                     onClick={() => onRemovePackage(pkg.path)}
                     title="Remove"
+                    style={{
+                      fontSize:14, color:'var(--text-3)', background:'transparent',
+                      border:'none', padding:'0 2px', lineHeight:1,
+                      transition:'color 0.15s',
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.color='var(--red)'}
+                    onMouseLeave={e => e.currentTarget.style.color='var(--text-3)'}
+                  >✕</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Items section */}
+        <div style={{ marginBottom:28 }}>
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
+            <div style={{ fontSize:12, fontWeight:700, color:'var(--text-2)', textTransform:'uppercase', letterSpacing:'0.07em', fontFamily:'var(--font-mono)' }}>
+              🗂️ Items ({ticket.items?.length || 0})
+            </div>
+            <button
+              onClick={() => setShowItemInput(v => !v)}
+              style={{
+                fontSize:12, fontWeight:700,
+                color:'var(--accent)', background:'var(--accent-dim)',
+                border:'1px solid var(--accent)44',
+                borderRadius:'var(--radius-sm)', padding:'5px 12px',
+                transition:'opacity 0.15s',
+              }}
+              onMouseEnter={e => e.currentTarget.style.opacity='0.75'}
+              onMouseLeave={e => e.currentTarget.style.opacity='1'}
+            >+ Add Item</button>
+          </div>
+
+          {showItemInput && (
+            <div style={{ display:'flex', gap:6, marginBottom:10 }}>
+              <input
+                autoFocus
+                value={newItem}
+                onChange={e => setNewItem(e.target.value)}
+                onKeyDown={e => { if (e.key === 'Enter') addItem(); if (e.key === 'Escape') { setShowItemInput(false); setNewItem(''); } }}
+                placeholder="Item text..."
+                style={{
+                  flex:1, fontSize:12, padding:'7px 10px',
+                  background:'var(--bg-2)', border:'1px solid var(--accent)',
+                  borderRadius:'var(--radius-sm)', color:'var(--text-1)',
+                }}
+              />
+              <button
+                onClick={addItem}
+                style={{
+                  fontSize:12, fontWeight:700, padding:'7px 14px',
+                  color:'var(--accent)', background:'var(--accent-dim)',
+                  border:'1px solid var(--accent)44', borderRadius:'var(--radius-sm)',
+                }}
+              >Add</button>
+            </div>
+          )}
+
+          {(!ticket.items || ticket.items.length === 0) && !showItemInput ? (
+            <div style={{
+              border:'1px dashed var(--border-bright)', borderRadius:'var(--radius)',
+              padding:'24px', textAlign:'center', color:'var(--text-3)',
+              fontSize:12, fontFamily:'var(--font-mono)',
+            }}>
+              no items yet — click "Add Item" to add one
+            </div>
+          ) : (
+            <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+              {(ticket.items || []).map(item => (
+                <div
+                  key={item.id}
+                  style={{
+                    display:'flex', alignItems:'center', gap:10,
+                    background:'var(--bg-2)', border:'1px solid var(--border)',
+                    borderRadius:'var(--radius-sm)', padding:'9px 12px',
+                    transition:'border-color 0.15s',
+                  }}
+                  onMouseEnter={e => e.currentTarget.style.borderColor='var(--border-bright)'}
+                  onMouseLeave={e => e.currentTarget.style.borderColor='var(--border)'}
+                >
+                  <span style={{ fontSize:14 }}>▸</span>
+                  <div style={{ flex:1, fontSize:13, color:'var(--text-1)' }}>{item.text}</div>
+                  <button
+                    onClick={() => removeItem(item.id)}
                     style={{
                       fontSize:14, color:'var(--text-3)', background:'transparent',
                       border:'none', padding:'0 2px', lineHeight:1,
