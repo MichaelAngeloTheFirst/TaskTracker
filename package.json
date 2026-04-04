@@ -7,10 +7,10 @@
     "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
     "react-start": "BROWSER=none react-scripts start",
     "clean": "rm -rf dist build",
-    "build": "npm run clean && react-scripts build && electron-builder",
-    "build:win": "npm run clean && react-scripts build && electron-builder --win",
-    "build:mac": "npm run clean && react-scripts build && electron-builder --mac",
-    "build:all": "npm run clean && react-scripts build && electron-builder --win --mac",
+    "build": "npm run clean && react-scripts build && electron-builder --publish onTag",
+    "build:win": "npm run clean && react-scripts build && electron-builder --win --publish onTag",
+    "build:mac": "npm run clean && react-scripts build && electron-builder --mac --publish onTag",
+    "build:all": "npm run clean && react-scripts build && electron-builder --win --mac --publish onTag",
     "electron": "electron ."
   },
   "dependencies": {
