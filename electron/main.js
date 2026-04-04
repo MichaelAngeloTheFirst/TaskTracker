@@ -53,7 +53,7 @@ ipcMain.handle('pick-files', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: 'Apriso Packages', extensions: ['zip', 'pkg', 'apk', 'gapk', 'xml', 'json'] },
+      { name: 'Task Packages', extensions: ['zip', 'pkg', 'apk', 'gapk', 'xml', 'json'] },
       { name: 'All Files', extensions: ['*'] }
     ]
   });

@@ -1,7 +1,7 @@
 {
-  "name": "apriso-tracker",
+  "name": "task-tracker",
   "version": "1.0.0",
-  "description": "Ticket & Package Tracker for Apriso deployments",
+  "description": "Ticket & Package Tracker for task deployments",
   "main": "electron/main.js",
   "scripts": {
     "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
@@ -70,8 +70,7 @@
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "include": "build-resources/installer.nsh"
+      "createStartMenuShortcut": true
     },
     "dmg": {
       "window": {

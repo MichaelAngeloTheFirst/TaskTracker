@@ -10,11 +10,17 @@ const isElectron = typeof window !== 'undefined' && window.electronAPI;
 // Mock API for browser preview
 const mockAPI = {
   loadData: async () => {
-    const saved = localStorage.getItem('apriso-data');
+    // migrate old key to new key
+    const old = localStorage.getItem('apriso-data');
+    if (old) {
+      localStorage.setItem('task-data', old);
+      localStorage.removeItem('apriso-data');
+    }
+    const saved = localStorage.getItem('task-data');
     return saved ? JSON.parse(saved) : { tickets: [] };
   },
   saveData: async (data) => {
-    localStorage.setItem('apriso-data', JSON.stringify(data));
+    localStorage.setItem('task-data', JSON.stringify(data));
     return true;
   },
   pickFiles: async () => {
