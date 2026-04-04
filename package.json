@@ -28,6 +28,10 @@
   },
   "build": {
     "extends": null,
+    "publish": {
+      "provider": "github",
+      "releaseType": "draft"
+    },
     "appId": "com.mikeangelodev.task-tracker",
     "productName": "Task Tracker",
     "extraMetadata": {
